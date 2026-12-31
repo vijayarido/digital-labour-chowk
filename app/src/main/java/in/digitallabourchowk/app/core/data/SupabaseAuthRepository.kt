@@ -49,6 +49,21 @@ class SupabaseAuthRepository(
             }
         }
 
+    suspend fun refreshSession(refreshToken: String): Result<AuthSession> = withContext(Dispatchers.IO) {
+        runCatching {
+            val response = post(
+                "/auth/v1/token?grant_type=refresh_token",
+                JSONObject().put("refresh_token", refreshToken)
+            )
+            AuthSession(
+                accessToken = response.getString("access_token"),
+                refreshToken = response.getString("refresh_token"),
+                userId = response.getJSONObject("user").getString("id"),
+                phone = response.getJSONObject("user").optString("phone")
+            )
+        }
+    }
+
     private fun normalizeIndianPhone(raw: String): String {
         val digits = raw.filter(Char::isDigit)
         val normalized = when {
