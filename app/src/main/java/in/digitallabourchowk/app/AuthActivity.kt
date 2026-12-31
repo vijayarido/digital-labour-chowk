@@ -19,6 +19,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import `in`.digitallabourchowk.app.core.data.SupabaseAuthRepository
+import `in`.digitallabourchowk.app.core.data.AuthSession
 import `in`.digitallabourchowk.app.core.data.SecureSessionStore
 import kotlinx.coroutines.launch
 
@@ -67,7 +68,7 @@ class AuthActivity : ComponentActivity() {
 }
 
 @Composable
-private fun PhoneOtpScreen(onAuthenticated: (`in`.digitallabourchowk.app.core.data.AuthSession) -> Unit) {
+private fun PhoneOtpScreen(onAuthenticated: (AuthSession) -> Unit) {
     var phone by remember { mutableStateOf("") }
     var otp by remember { mutableStateOf("") }
     var otpSent by remember { mutableStateOf(false) }
