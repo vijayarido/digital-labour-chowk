@@ -17,6 +17,7 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
+import androidx.compose.foundation.Image
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -27,6 +28,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import `in`.digitallabourchowk.app.core.data.DemoJob
 import `in`.digitallabourchowk.app.core.data.DemoJobStore
 import `in`.digitallabourchowk.app.core.data.ServiceCategoryCatalog
@@ -76,9 +78,7 @@ private fun MarketApp() {
             topBar = {
                 Column(Modifier.fillMaxWidth().background(Navy).padding(horizontal = 16.dp, vertical = 12.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(Modifier.size(42.dp).background(Yellow, RoundedCornerShape(14.dp)), contentAlignment = Alignment.Center) {
-                            Text("ચૌક", color = Navy, fontWeight = FontWeight.Black, fontSize = 13.sp)
-                        }
+                        Image(painter = painterResource(id = R.drawable.ic_labour_chowk), contentDescription = "Digital Labour Chowk logo", modifier = Modifier.size(42.dp))
                         Spacer(Modifier.width(10.dp))
                         Column(Modifier.weight(1f)) {
                             Text("DIGITAL LABOUR CHOWK", color = Color.White, fontWeight = FontWeight.Black, fontSize = 16.sp)
