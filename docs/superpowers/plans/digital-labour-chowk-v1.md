@@ -32,30 +32,30 @@
 **Files:** Gradle build files, manifest, source tree, CI workflow, README.
 
 - [ ] Record baseline workflow/build evidence and inspect the complete current tree.
-- [ ] Add Gradle wrapper with a pinned compatible distribution; verify CI uses it.
-- [ ] Create feature-oriented package structure and test dependencies only after checking official compatibility.
-- [ ] Update versionCode/versionName while preserving applicationId.
-- [ ] Add unit-test and instrumentation-test CI steps.
+- [ ] Add Gradle wrapper with a pinned compatible distribution; verify CI uses it (still pending).
+- [x] Add initial feature-oriented core model/data packages and JUnit 4.13.2 test dependency.
+- [x] Update versionCode/versionName to 4 / 0.4.0 while preserving applicationId.
+- [x] Add unit-test and debug APK CI steps; instrumentation tests remain pending.
 - [ ] Test: Gradle configuration/build succeeds on GitHub Actions; wrapper checksum/version is pinned.
 
 ### Task 2 — Design system and navigation shell
 
 **Files:** `core/designsystem/**`, `core/navigation/**`, `MainActivity.kt`, theme and manifest resources.
 
-- [ ] Add theme tokens for blue/orange/yellow/white, typography, spacing, shape and elevation.
-- [ ] Build native vector brand mark and reusable components.
-- [ ] Implement role-aware navigation shell, welcome/language selection and responsive bottom navigation.
-- [ ] Add semantic labels, scalable text, touch-target and reduced-motion support.
+- [x] Add initial blue/orange/yellow/white Material 3 theme tokens and reusable card/action components.
+- [x] Add native vector brand mark and launcher icon; add initial reusable UI components.
+- [x] Implement role-aware navigation shell, role selector, language selector and bottom navigation; dedicated onboarding remains pending.
+- [ ] Complete accessibility audit for semantic labels, scalable text, touch targets and reduced motion.
 - [ ] Tests: theme/component previews where supported; navigation state and role routing unit tests; launch smoke test.
 
 ### Task 3 — Domain models, categories and local persistence
 
 **Files:** `core/model/**`, `core/data/**`, category assets/data, persistence layer.
 
-- [ ] Define typed models for worker, employer, category, job, application, booking, review, conversation, notification, verification and report.
-- [ ] Add all 64 categories with stable IDs, groups and Hindi/Gujarati/English display names.
-- [ ] Add repository contracts and local demo implementation.
-- [ ] Persist user role, language, profiles, jobs, applications, bookings, saved workers and reviews.
+- [ ] Define remaining typed models for worker, employer, job, application, booking, review, conversation, notification, verification and report; category model is implemented.
+- [x] Add 64 categories with stable IDs, groups and Hindi/Gujarati/English display names.
+- [ ] Add repository contracts and local demo implementation for the remaining domain features; local demo job persistence is implemented.
+- [ ] Persist user role, language, profiles, applications, bookings, saved workers and reviews; local demo job posts currently persist on-device.
 - [ ] Add deterministic sample fixtures labelled Demo; add explicit reset.
 - [ ] Tests: category count/grouping/localisation; repository CRUD; restart persistence; invalid input and empty states.
 
