@@ -15,3 +15,5 @@ GitHub Actions workflow: `.github/workflows/android.yml`. Open Actions and run *
 - OTP, registration, sign-in and backend are intentionally deferred.
 
 This is an MVP/demo, not production-ready.
+
+Build workflow updated to install Android platform-tools, Android 35 platform and build-tools 35.0.0.
