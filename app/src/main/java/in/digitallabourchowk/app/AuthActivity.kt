@@ -49,7 +49,7 @@ class AuthActivity : ComponentActivity() {
 }
 
 @Composable
-private fun PhoneOtpScreen(onAuthenticated: (in.digitallabourchowk.app.core.data.AuthSession) -> Unit) {
+private fun PhoneOtpScreen(onAuthenticated: (`in`.digitallabourchowk.app.core.data.AuthSession) -> Unit) {
     var phone by remember { mutableStateOf("") }
     var otp by remember { mutableStateOf("") }
     var otpSent by remember { mutableStateOf(false) }
