@@ -1,6 +1,6 @@
 package `in`.digitallabourchowk.app.core.data
 
-import in.digitallabourchowk.app.BuildConfig
+import `in`.digitallabourchowk.app.BuildConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.MediaType.Companion.toMediaType
@@ -25,6 +25,7 @@ class SupabaseAuthRepository(
         runCatching {
             val phone = normalizeIndianPhone(indianPhone)
             post("/auth/v1/otp", JSONObject().put("phone", phone))
+            Unit
         }
     }
 
