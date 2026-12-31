@@ -1,4 +1,4 @@
-package \`in\`.digitallabourchowk.app
+package `in`.digitallabourchowk.app
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
