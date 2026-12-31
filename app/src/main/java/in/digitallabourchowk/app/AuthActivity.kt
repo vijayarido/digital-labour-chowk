@@ -26,18 +26,36 @@ class AuthActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val sessionStore = SecureSessionStore(this)
-        if (sessionStore.load() != null) {
-            openMarketplace()
-            return
-        }
         setContent {
-            MaterialTheme(colorScheme = lightColorScheme(primary = Color(0xFF155EEF), secondary = Color(0xFFFF7A36))) {
-                PhoneOtpScreen(
-                    onAuthenticated = { session ->
-                        sessionStore.save(session)
+            var checkingSession by remember { mutableStateOf(true) }
+            val repository = remember { SupabaseAuthRepository() }
+            LaunchedEffect(Unit) {
+                val saved = sessionStore.load()
+                if (saved != null) {
+                    repository.refreshSession(saved.refreshToken).onSuccess { refreshed ->
+                        sessionStore.save(refreshed)
                         openMarketplace()
+                    }.onFailure {
+                        sessionStore.clear()
+                        checkingSession = false
                     }
-                )
+                } else {
+                    checkingSession = false
+                }
+            }
+            MaterialTheme(colorScheme = lightColorScheme(primary = Color(0xFF155EEF), secondary = Color(0xFFFF7A36))) {
+                if (checkingSession) {
+                    Surface(Modifier.fillMaxSize(), color = Color(0xFFF4F7FC)) {
+                        Box(contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+                    }
+                } else {
+                    PhoneOtpScreen(
+                        onAuthenticated = { session ->
+                            sessionStore.save(session)
+                            openMarketplace()
+                        }
+                    )
+                }
             }
         }
     }
