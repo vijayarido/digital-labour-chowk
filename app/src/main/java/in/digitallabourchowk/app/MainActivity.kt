@@ -76,24 +76,26 @@ private fun MarketApp() {
         Scaffold(
             containerColor = Canvas,
             topBar = {
-                Column(Modifier.fillMaxWidth().background(Navy).padding(horizontal = 16.dp, vertical = 12.dp)) {
+                Column(Modifier.fillMaxWidth().background(Color.White).padding(horizontal = 16.dp, vertical = 10.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Image(painter = painterResource(id = R.drawable.ic_labour_chowk), contentDescription = "Digital Labour Chowk logo", modifier = Modifier.size(42.dp))
+                        Image(painter = painterResource(id = R.drawable.ic_labour_chowk), contentDescription = "Digital Labour Chowk logo", modifier = Modifier.size(46.dp))
                         Spacer(Modifier.width(10.dp))
                         Column(Modifier.weight(1f)) {
-                            Text("DIGITAL LABOUR CHOWK", color = Color.White, fontWeight = FontWeight.Black, fontSize = 16.sp)
-                            Text("लेबर चौक अब सड़क पर नहीं, फोन में!", color = Color(0xFFE5EDFF), fontSize = 11.sp)
+                            Text("DIGITAL LABOUR CHOWK", color = Ink, fontWeight = FontWeight.Black, fontSize = 15.sp)
+                            Text("लेबर चौक अब सड़क पर नहीं, फोन में!", color = Muted, fontSize = 11.sp)
                         }
-                        TextButton(onClick = { pageName = Page.NOTIFICATIONS.name }) { Text("♧", color = Yellow, fontSize = 22.sp) }
+                        Surface(color = Color(0xFFFFF4D6), shape = CircleShape) {
+                            IconButton(onClick = { pageName = Page.NOTIFICATIONS.name }) { Icon(Icons.Default.Category, contentDescription = "Notifications", tint = Navy) }
+                        }
                     }
                     Spacer(Modifier.height(9.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Surface(color = Color.White.copy(alpha = .14f), shape = RoundedCornerShape(28.dp)) {
+                        Surface(color = Color(0xFFF4F6FA), shape = RoundedCornerShape(28.dp)) {
                             Row(Modifier.padding(3.dp)) {
                                 listOf(Role.WORKER, Role.EMPLOYER).forEach { item ->
                                     val label = if (item == Role.WORKER) tr(language, "कामगार", "કામદાર", "Worker") else tr(language, "काम देने वाला", "કામ આપનાર", "Employer")
                                     Surface(Modifier.clickable { roleName = item.name; pageName = Page.HOME.name }, color = if (role == item) Yellow else Color.Transparent, shape = RoundedCornerShape(22.dp)) {
-                                        Text(label, Modifier.padding(horizontal = 12.dp, vertical = 7.dp), color = if (role == item) Navy else Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                        Text(label, Modifier.padding(horizontal = 12.dp, vertical = 7.dp), color = if (role == item) Navy else Muted, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                                     }
                                 }
                             }
@@ -165,11 +167,19 @@ private fun HomePage(role: Role, language: AppLanguage, area: String, onArea: (S
             }
         }
         item {
-            Column(Modifier.fillMaxWidth().background(Blue, RoundedCornerShape(22.dp)).padding(18.dp)) {
-                Text(if (role == Role.WORKER) "आपका हुनर, आपका अगला काम" else "काम सही लोगों से करवाएँ", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.ExtraBold)
-                Text("लोकल काम • साफ जानकारी • सम्मान", color = Color.White.copy(alpha = .85f), fontSize = 12.sp, modifier = Modifier.padding(top = 5.dp))
-                Button(onClick = { navigate(if (role == Role.WORKER) Page.JOBS else Page.POST) }, modifier = Modifier.padding(top = 12.dp), colors = ButtonDefaults.buttonColors(containerColor = Yellow, contentColor = Navy)) {
-                    Text(if (role == Role.WORKER) "काम देखें" else "काम पोस्ट करें", fontWeight = FontWeight.Bold)
+            Column(Modifier.fillMaxWidth().background(Color(0xFFFFF0C2), RoundedCornerShape(22.dp)).padding(18.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("आपके काम का भरोसेमंद साथी", color = Color(0xFF8A5100), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        Text(if (role == Role.WORKER) "आज अपना अगला काम खोजें" else "सही हुनरमंद को खोजें", color = Navy, fontSize = 21.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.padding(top = 5.dp))
+                        Text("लोकल काम • साफ रेट • आसान बुकिंग", color = Color(0xFF705B35), fontSize = 12.sp, modifier = Modifier.padding(top = 5.dp))
+                    }
+                    Box(Modifier.size(76.dp).background(Color(0xFFFFD66B), CircleShape), contentAlignment = Alignment.Center) {
+                        Text("काम\n✦", color = Navy, fontWeight = FontWeight.Black, fontSize = 19.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                    }
+                }
+                Button(onClick = { navigate(if (role == Role.WORKER) Page.JOBS else Page.POST) }, modifier = Modifier.padding(top = 13.dp), colors = ButtonDefaults.buttonColors(containerColor = Orange, contentColor = Color.White), shape = RoundedCornerShape(12.dp)) {
+                    Text(if (role == Role.WORKER) "काम देखें  ›" else "काम पोस्ट करें  ›", fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -208,7 +218,7 @@ private fun SectionHeading(title: String, action: String, onClick: () -> Unit) {
 private fun CategoryTile(label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
     Surface(modifier.clickable(onClick = onClick), color = Color.White, shape = RoundedCornerShape(15.dp), shadowElevation = 1.dp) {
         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(32.dp).background(Color(0xFFFFF1E8), CircleShape), contentAlignment = Alignment.Center) { Text("✦", color = Orange, fontSize = 18.sp) }
+            Box(Modifier.size(36.dp).background(Color(0xFFFFF1E8), RoundedCornerShape(11.dp)), contentAlignment = Alignment.Center) { Text("✦", color = Orange, fontSize = 20.sp) }
             Spacer(Modifier.width(8.dp))
             Text(label, color = Ink, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
