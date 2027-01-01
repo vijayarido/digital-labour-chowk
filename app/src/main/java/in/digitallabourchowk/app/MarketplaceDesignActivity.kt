@@ -693,19 +693,25 @@ private fun MarketQuickAction(label: String, icon: ImageVector, modifier: Modifi
     }
 }
 
+private data class ExtraMarketContent(val title: String, val subtitle: String, val icon: ImageVector, val detail: String)
+
 @Composable
 private fun ExtraMarketPage(extra: MarketExtra, onBack: () -> Unit) {
-    val (title, subtitle, icon, detail) = when (extra) {
-        MarketExtra.BOOKINGS -> listOf("बुकिंग और काम", "Booking management", Icons.Default.CalendarMonth, "काम की रिक्वेस्ट, स्वीकार / अस्वीकार और काम पूरा होने की स्थिति यहाँ दिखाई देगी। अभी यह local UI preview है।")
-        MarketExtra.MESSAGES -> listOf("मैसेज", "Messages", Icons.Default.ChatBubbleOutline, "कामगार और ग्राहक के बीच चैट, फोटो और voice notes का UI यहाँ रहेगा। असली संदेश भेजना backend जुड़ने के बाद होगा।")
-        MarketExtra.NOTIFICATIONS -> listOf("नोटिफिकेशन", "Notifications", Icons.Default.NotificationsNone, "काम की रिक्वेस्ट, booking updates और जरूरी सूचनाएँ यहाँ आएँगी। Push notification अभी चालू नहीं है।")
-        MarketExtra.PREMIUM -> listOf("Premium visibility", "Profile promotion", Icons.Default.WorkspacePremium, "Premium विकल्प प्रोफाइल की visibility बढ़ाने के लिए होगा। यह नौकरी, कमाई या booking की गारंटी नहीं देता।")
-        MarketExtra.HELP -> listOf("मदद और सुरक्षा", "Help & safety", Icons.Default.Shield, "गलत नौकरी, भुगतान विवाद, दुर्व्यवहार या संदिग्ध प्रोफाइल की रिपोर्ट करने का flow यहाँ रहेगा।")
-        MarketExtra.SAVED -> listOf("सेव किए हुए", "Saved workers", Icons.Default.FavoriteBorder, "पसंदीदा कारीगर और प्रोफाइल की सूची यहाँ दिखाई देगी।")
-        MarketExtra.REVIEWS -> listOf("रेटिंग और रिव्यू", "Reviews", Icons.Default.StarOutline, "रिव्यू केवल पूरा हुआ काम होने के बाद जोड़ा जाएगा। Demo mode में कोई नकली rating नहीं दिखाई जाती।")
-        MarketExtra.ATTENDANCE -> listOf("हाज़िरी", "Attendance", Icons.Default.FactCheck, "काम के दिनों की हाज़िरी, टीम के सदस्यों और दिन के हिसाब से रिकॉर्ड यहाँ रहेगा।")
-        MarketExtra.KHATA -> listOf("डिजिटल खाता", "Digital khata", Icons.Default.ReceiptLong, "एडवांस, रोज़ का भुगतान और बाकी रकम का हिसाब यहाँ दिखेगा।")
+    val content = when (extra) {
+        MarketExtra.BOOKINGS -> ExtraMarketContent("बुकिंग और काम", "Booking management", Icons.Default.CalendarMonth, "काम की रिक्वेस्ट, स्वीकार / अस्वीकार और काम पूरा होने की स्थिति यहाँ दिखाई देगी। अभी यह local UI preview है।")
+        MarketExtra.MESSAGES -> ExtraMarketContent("मैसेज", "Messages", Icons.Default.ChatBubbleOutline, "कामगार और ग्राहक के बीच चैट, फोटो और voice notes का UI यहाँ रहेगा। असली संदेश भेजना backend जुड़ने के बाद होगा।")
+        MarketExtra.NOTIFICATIONS -> ExtraMarketContent("नोटिफिकेशन", "Notifications", Icons.Default.NotificationsNone, "काम की रिक्वेस्ट, booking updates और जरूरी सूचनाएँ यहाँ आएँगी। Push notification अभी चालू नहीं है।")
+        MarketExtra.PREMIUM -> ExtraMarketContent("Premium visibility", "Profile promotion", Icons.Default.WorkspacePremium, "Premium विकल्प प्रोफाइल की visibility बढ़ाने के लिए होगा। यह नौकरी, कमाई या booking की गारंटी नहीं देता।")
+        MarketExtra.HELP -> ExtraMarketContent("मदद और सुरक्षा", "Help & safety", Icons.Default.Shield, "गलत नौकरी, भुगतान विवाद, दुर्व्यवहार या संदिग्ध प्रोफाइल की रिपोर्ट करने का flow यहाँ रहेगा।")
+        MarketExtra.SAVED -> ExtraMarketContent("सेव किए हुए", "Saved workers", Icons.Default.FavoriteBorder, "पसंदीदा कारीगर और प्रोफाइल की सूची यहाँ दिखाई देगी।")
+        MarketExtra.REVIEWS -> ExtraMarketContent("रेटिंग और रिव्यू", "Reviews", Icons.Default.StarOutline, "रिव्यू केवल पूरा हुआ काम होने के बाद जोड़ा जाएगा। Demo mode में कोई नकली rating नहीं दिखाई जाती।")
+        MarketExtra.ATTENDANCE -> ExtraMarketContent("हाज़िरी", "Attendance", Icons.Default.FactCheck, "काम के दिनों की हाज़िरी, टीम के सदस्यों और दिन के हिसाब से रिकॉर्ड यहाँ रहेगा।")
+        MarketExtra.KHATA -> ExtraMarketContent("डिजिटल खाता", "Digital khata", Icons.Default.ReceiptLong, "एडवांस, रोज़ का भुगतान और बाकी रकम का हिसाब यहाँ दिखेगा।")
     }
+    val title = content.title
+    val subtitle = content.subtitle
+    val icon = content.icon
+    val detail = content.detail
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, null, tint = MarketInk) }
