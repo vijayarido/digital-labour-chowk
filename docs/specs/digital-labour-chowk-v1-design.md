@@ -1,129 +1,144 @@
-# Digital Labour Chowk — Marketplace V1 Design
+# Digital Labour Chowk — Premium Labour Marketplace UI Design
 
-**Status:** Proposed design for owner review  
-**Approved visual direction:** Market — Blue + Orange + Yellow + White  
-**Scope:** Full mobile product experience; production service integrations remain gated on credentials and backend provisioning.  
-**Target:** Existing Android application, package `in.digitallabourchowk.app`, Android minSdk 24.
+**Status:** Approved by product owner on 2027-01-01  
+**Branch:** `redesign/marketplace-v1-plan`  
+**Target:** Existing native Android app, package `in.digitallabourchowk.app`, minSdk 24  
+**Design direction:** Premium Indian Labour Marketplace — White + Orange + Deep Navy + Warm Yellow
 
 ## 1. Product intent
 
-“लेबर चौक अब सड़क पर नहीं, फोन में!” A trustworthy local-work marketplace that helps workers present skills and availability and helps employers discover, contact, and hire them. The experience must feel like a polished Indian services marketplace—not a chatbot or generic AI template.
+Digital Labour Chowk helps daily-wage workers, skilled tradespeople, contractors and local employers discover each other without needing a complex job portal. The experience should feel like a carefully crafted Indian marketplace built by an experienced product team: clear, warm, trustworthy, fast and practical for people who may not be comfortable with complicated apps.
 
-## 2. Actors and trust
+Primary product promise: **“काम भी, कामगार भी — एक ही जगह।”**
 
-- **Worker:** creates a skills profile, selects service categories, sets experience, service area, rate and availability; receives job requests; accepts/declines; tracks work and receives reviews.
-- **Employer:** searches workers, filters by skill/location/rate/availability, saves profiles, posts work, reviews applicants, requests/creates bookings and rates completed work.
-- **Admin:** reviews verification submissions, handles reports and moderation, and views operational summaries.
-- **Guest/demo user:** can explore clearly marked sample content. Sample people, reviews, availability, bookings and job posts must never be represented as verified/live.
+The worker's most important actions should be obvious within the first screen: find work, show skills, update availability and track work/payment records. Employers should be able to discover workers, post a job and manage requests without navigating through unrelated features.
 
-Premium visibility is an optional, clearly labelled placement boost. It cannot promise work, alter ratings, fabricate verification, or hide ordinary search results unfairly.
+## 2. Users and roles
 
-## 3. Visual system
+- **Worker:** browses work, maintains a skill profile, sets locality/rate/availability, responds to requests and tracks attendance/khata.
+- **Employer:** searches workers, filters by skill/locality/rate/availability, posts jobs, manages requests/bookings and records completion.
+- **Contractor/team lead:** future role extension for group hiring and team coordination; in this UI phase it may be represented through a clearly labelled preview only if the current app supports it without confusing the two primary roles.
+- **Demo visitor:** explores sample data. Sample workers, job posts, ratings, availability and messages must be visibly labelled demo and must never imply real local users or verified status.
+- **Admin:** preview-only moderation surface. Production admin access must be server-authorized and is not enabled by this UI work.
 
-- Primary: confident marketplace blue; accent: energetic orange; highlight: warm yellow; surfaces: white and pale neutral.
-- Use a clear logo mark combining a worker/tool motif and a local-work/community cue. Build as native vector artwork so it remains crisp and does not depend on a raster image.
-- Typography: legible Hindi-first hierarchy with appropriate fallback fonts; short labels and readable body text.
-- Cards: generous spacing, clear hierarchy, useful category icons, restrained elevation, consistent radii.
-- Worker imagery: real, appropriately licensed Indian tradesperson photography only. Do not use AI-generated portraits or imply stock subjects are actual local workers. Any sample profile is labelled “Demo profile”.
-- Motion: restrained page transitions, pressed states, availability/status transitions, loading placeholders, booking progress and success feedback. Respect system reduced-motion preference.
-- Accessibility: scalable text, semantic labels, contrast, keyboard/focus where relevant, and minimum 48dp touch targets.
+## 3. Approved visual identity
 
-## 4. Navigation and screens
+### Palette
 
-Primary bottom navigation adapts by role. The following 20 screen destinations form the product map:
+| Token | Value | Use |
+|---|---|---|
+| Primary Orange | `#F97316` | Main actions, active states, key accents |
+| Warm Yellow | `#FFC857` | Secondary highlight, selected chips, brand detail |
+| Deep Navy | `#172B4D` | Brand, headings, high-contrast surfaces |
+| App Background | `#F7F8FA` | Main canvas |
+| Surface | `#FFFFFF` | Cards, sheets, inputs |
+| Main Text | `#202938` | Body and headings |
+| Muted Text | `#667085` | Secondary labels |
+| Border | `#E4E7EC` | Dividers and input outlines |
+| Success | `#15803D` | Confirmed local-demo success only |
+| Warning | `#B45309` | Caution and pending states |
 
-1. Welcome and language
-2. Worker / Employer role choice
-3. Role-specific home dashboard
-4. All service categories
-5. Category detail and subcategories
-6. Nearby workers
-7. Worker profile
-8. Search and filters
-9. Post a job
-10. Job detail
-11. Applications and booking requests
-12. My jobs / work history
-13. Conversation inbox and chat UI
-14. Notifications centre
-15. Reviews and ratings
-16. Premium visibility information and selection
-17. Saved workers
-18. Profile and settings
-19. Help, safety and report flow
-20. Admin verification / moderation dashboard
+Orange is the primary action colour. Navy anchors the brand and important headings. Yellow is a restrained highlight, not a replacement for text contrast. Do not revert to the older blue-primary palette.
 
-The admin destination is role-protected in the real service. In local demo mode it is a clearly labelled preview, not an exposed production admin capability.
+### Typography and iconography
 
-## 5. Category catalogue (64)
+- Use native Android/Compose text styles with appropriate Hindi, Gujarati and Latin fallback rendering.
+- Establish a consistent scale for screen title, section title, card title, body, metadata and button label.
+- Use one coherent Material Symbols/Compose vector icon family; icons must be meaningful and consistent in stroke/weight.
+- Do not use emoji, repeated sparkle glyphs, initials-only avatars as a substitute for profile imagery, or arbitrary decorative icons.
+- Use vector category illustrations/icons by trade. Profile images may be user-provided in a future real profile flow; demo profiles must use neutral placeholders and a clear “Demo profile” label. Do not use generated/stock portraits that could be mistaken for actual local workers.
 
-- **Construction:** mason, construction helper, plaster worker, RCC worker, shuttering carpenter, bar bender, tile fitter, marble fitter, granite fitter, painter, welder, fabricator.
-- **Electrical and appliances:** electrician, house wiring, inverter technician, solar technician, CCTV installer, AC technician, refrigerator repair, washing-machine repair.
-- **Plumbing and water:** plumber, borewell service, water-motor repair, water-tank cleaning, pipeline fitter, sanitary fitter.
-- **Wood and furniture:** carpenter, furniture maker, modular-kitchen fitter, door/window fitter.
-- **Home work:** house cleaner, deep cleaner, cook, dishwashing helper, laundry worker, ironing worker, housekeeping staff, babysitting helper.
-- **Outdoor and property:** gardener, gardening helper, pest-control service, roof repair, waterproofing worker.
-- **Vehicle services:** driver, vehicle mechanic, bike repair, car wash, puncture repair.
-- **Other work:** loading worker, unloading worker, packing worker, delivery worker, security guard, office assistant, shop helper, general labourer, agricultural labourer.
+### Components
 
-Category count is a catalogue target; categories must be searchable, grouped, localised, and represented in data rather than hard-coded as decorative cards.
+- Cards: white surface, consistent 14–20dp corner radius, restrained elevation/border and predictable internal spacing.
+- Primary buttons: orange, high-contrast label, minimum 48dp touch target, visible pressed/disabled/loading states.
+- Secondary actions: navy/neutral outline or text action; avoid competing primary buttons.
+- Search: clear query field, leading search icon, optional voice affordance only as a non-functional demo control until speech integration is separately approved.
+- Bottom navigation: five stable, role-aware destinations; selected icon/label use orange with a soft tinted background.
+- Forms: short steps, visible labels, inline validation and clear save/cancel feedback.
+- Badges: use only for meaningful states (Demo, Pending, Completed); never decorate every card.
 
-## 6. Core workflows
+## 4. Screen map and expected behaviour
 
-### Worker
-- Create/edit profile → choose skills/categories → add experience, rate and service area → set availability.
-- Discover job posts → inspect details → apply/contact → see request state → accept/decline → mark work complete.
-- View history, saved work, notifications and received reviews.
+### Shared entry and navigation
+1. Splash/brand entry: concise logo/brand reveal; no long forced animation.
+2. Language selection: Hindi, Gujarati and English; selected and unselected states must both have readable contrast.
+3. Role selection/switch: Worker and Employer are the primary roles; preserve selection across normal app restarts.
+4. Shared header: brand, locality selector, notifications and role/language controls where appropriate.
+5. Bottom navigation: Home, Categories/Services, Post, Search, Profile; adapt labels/actions to the selected role without hiding essential destinations.
 
-### Employer
-- Search/filter workers → inspect profile → save/contact → create job post → review applications → request/confirm booking → mark completion → leave a review.
-- View posted jobs, applicants, booking state, reports and saved workers.
+### Worker experience
+- Home: greeting, work search, relevant categories, clearly labelled demo jobs, availability/profile-completion prompt and quick access to bookings, messages, attendance and Digital Khata.
+- Categories: searchable grouped catalogue; every category has a relevant vector icon and Hindi/Gujarati/English name.
+- Jobs: job card/detail with work type, locality, wage basis, schedule, description and demo status.
+- Profile: skills, experience, service area, rate, availability and portfolio placeholder; save/edit feedback.
+- Bookings/work history: clear status timeline and empty states.
+- Attendance/Digital Khata: date-wise attendance, advance, received payment and calculated balance. All records remain local demo records in this phase.
 
-### Admin
-- Review submitted verification metadata → approve/reject with reason → moderate reports and demo content.
-- Never display sensitive identity documents in ordinary worker cards or logs.
+### Employer experience
+- Home: worker discovery entry, category shortcuts, post-job action and own demo job/request summary.
+- Search: category/skill, locality, rate and availability filters; manual locality search always works without location permission.
+- Worker profile: skills, experience, locality, rate, availability and demo disclosure; call/WhatsApp controls are visual demo actions only unless the user explicitly approves real intents later.
+- Post job: concise validated form with work title/category, locality, wage, date/duration and details.
+- Applications/bookings: clear pending/accepted/rejected/completed states with local-demo transitions.
 
-## 7. Data and architecture
+### Shared and supporting screens
+- Messages: inbox and chat visual design with demo conversation labelling; no claim that a real message was sent.
+- Notifications: local demo notification centre; no claim of push delivery.
+- Reviews: allow only after a completed local demo booking; never fabricate ratings.
+- Premium: explain optional visibility benefits; never promise work/income or imply payment has occurred.
+- Help & Safety: report/help flow with validation and clear confirmation.
+- Admin/verification: preview only, clearly gated; no identity document collection or real verification decision in this phase.
 
-Native Kotlin + Jetpack Compose, with a feature-oriented structure:
-- `core/designsystem`: theme, typography, reusable cards, buttons, icons and navigation shell.
-- `core/model`: Worker, Employer, Category, Job, Application, Booking, Review, Conversation, Notification, Verification and Report.
-- `core/data`: repository interfaces, local demo repository, persistence and mapping.
-- `feature/*`: onboarding, home, categories, search, worker profile, jobs, bookings, messages, notifications, reviews, premium, profile, help and admin.
-- ViewModels own screen state; repositories own data access; composables remain state-driven.
-- Persist local user preferences and demo-created records across process restarts. Include explicit demo reset and demo-data labelling.
-- Design repository interfaces so a real authenticated API can replace the local data source without rewriting UI.
-- No secret keys, OTP credentials, admin credentials or payment credentials in the Android app or Git.
-- Offline, loading, empty, error, permission-denied and retry states are designed intentionally.
+## 5. Motion and interaction
 
-## 8. Scope boundary: what “full” means
+Use purposeful, lightweight motion to communicate state:
+- Page changes: subtle fade/short horizontal slide (roughly 160–240ms).
+- Cards and expanding sections: animate content size/visibility only where it clarifies hierarchy.
+- Buttons: immediate pressed feedback; loading state for operations.
+- Bottom navigation: small icon/indicator transition.
+- Form success/error: short, readable feedback.
+- Booking/attendance/khata status changes: animate only the changed value/state, not the whole screen.
 
-The app experience and local workflows are in scope. A real OTP service, cloud database, push delivery, payments, identity verification provider, maps/geocoding and production admin authorization require chosen providers, accounts, credentials, server-side configuration and privacy/legal decisions. Until those are provisioned, the app must label those flows as demo/local and must not claim a real SMS, payment, verification, notification or cloud booking occurred.
+Respect Android system animator/reduced-motion preferences. Do not use looping decorative animations, parallax, excessive bounce, or motion that delays a worker's primary task.
 
-No live payments or real identity-document uploads are enabled by this design. Location permission is optional; manual area selection remains available. Precise location is requested only at the point a nearby search genuinely needs it.
+## 6. Accessibility, localization and device constraints
 
-## 9. Acceptance criteria
+- Minimum 48dp touch targets for all primary interactive controls.
+- Maintain WCAG-conscious contrast, scalable text and Compose semantics/content descriptions.
+- No clipped Hindi/Gujarati strings; test narrow Android phone widths and larger font scale.
+- Every user-facing string must be localized in Hindi, Gujarati and English; avoid mixed-language hardcoded labels.
+- Maintain usable manual locality selection if location permission is denied or unavailable.
+- Keep scrolling smooth on modest Android hardware; avoid large image assets and unnecessary animation work.
 
-- Existing applicationId is preserved; versionCode increases so the new APK can update the installed app.
-- App launches to a polished welcome flow and supports Hindi, Gujarati and English selection.
-- Worker and Employer roles show distinct navigation and dashboards.
-- At least 64 searchable categories appear in grouped sections and category details.
-- Worker search supports skill/category, locality, rate and availability filters; no fabricated “nearby” results are presented as live.
-- Worker profile, job post, application, booking state, saved worker and review flows work end-to-end in local demo mode and survive app restart.
-- Chat, notifications, premium, verification and admin screens visibly distinguish demo-only behavior from live service behavior.
-- Form validation, empty/error/loading states, back navigation, accessibility semantics and reduced-motion behavior are covered.
-- No fake ratings, fake verification, guaranteed-job claims or misleading live status.
-- GitHub Actions produces a debug APK and tests/build checks are reported with exact evidence.
+## 7. Architecture and implementation boundaries
 
-## 10. Risks and mitigations
+- Preserve the existing native Kotlin + Jetpack Compose application and package ID.
+- Reuse the current launcher activity and current app structure after confirming the manifest entry point; do not create a second competing navigation shell.
+- Centralize design tokens, typography, shapes, reusable cards/buttons and icon mapping.
+- Keep screen state in the existing state holder/ViewModel/repository pattern where present; do not duplicate sources of truth.
+- Keep demo data clearly separated from future live repositories.
+- No new dependency unless a concrete UI or test requirement justifies it and compatibility is verified.
+- No OTP, Supabase, backend, cloud sync, push notifications, payments, real identity verification or production admin permissions in this phase.
+- No new location permission request for a static UI redesign. Nearby search remains manual/local demo until separately approved.
 
-- **No backend/provider credentials:** ship an honest local demo with repository boundaries; keep live OTP/cloud/payment features gated.
-- **Misleading sample data:** persistent “Demo” labels and no invented verification/live status.
-- **Privacy:** minimum permissions, no sensitive identity document storage in demo, no secrets in source.
-- **Compatibility:** retain package ID and minSdk; verify dependency/API compatibility before adding libraries.
-- **Image licensing/performance:** use only assets with clear permitted usage, document attribution/licence, resize/cache appropriately; otherwise ship vector category art instead of questionable photos.
-- **Scope size:** implement in vertical slices and verify each workflow before proceeding.
+## 8. Acceptance criteria
 
-## 11. Rollback
+1. The approved Orange/Navy/Yellow/White palette is consistently applied, with orange as primary action colour.
+2. Every in-scope screen has a complete designed state; no generic placeholder/“coming soon” page is presented as a finished feature.
+3. Every visible control has a meaningful local-demo action or is visibly disabled with an explanation.
+4. Worker and Employer flows have distinct, coherent navigation and dashboard content.
+5. All 64 catalogue categories are searchable, grouped, localised and use meaningful icon mapping.
+6. Search, job posting, profile editing, booking, attendance and khata demo interactions show validation and state feedback.
+7. Demo data and demo-only functions are unmistakably labelled; no fake live/verified state, fake ratings or job guarantees.
+8. Hindi, Gujarati and English layouts have no contrast, clipping or fallback-text defects.
+9. Motion is restrained, responsive and reduced-motion aware.
+10. App identity and minSdk are preserved; build/test evidence is recorded before declaring completion.
 
-All work is isolated on `redesign/marketplace-v1-plan`. Do not overwrite main until the design and implementation are reviewed. The existing main branch and installed app remain the rollback baseline.
+## 9. Risks and rollback
+
+- **Existing duplicate/legacy activity code:** inspect the manifest launcher and consolidate on the actual launcher instead of editing a dead activity.
+- **Single large Compose file:** refactor only along screen/component boundaries needed for this work; avoid a risky all-at-once rewrite.
+- **Demo/live confusion:** label demo content at source and UI; no fake delivery/verification claims.
+- **Device performance:** use vector icons and bounded animations; verify on a modest Android device.
+- **Rollback:** all changes stay on `redesign/marketplace-v1-plan`; preserve `main` and keep each implementation slice independently revertible.
