@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - "redesign/**"
+  pull_request:
+    branches:
+      - "redesign/**"
 permissions:
   contents: read
 jobs:
