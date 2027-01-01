@@ -1,4 +1,4 @@
-package \`in\`.digitallabourchowk.app
+package `in`.digitallabourchowk.app
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -43,10 +43,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalContext
-import \`in\`.digitallabourchowk.app.core.data.DemoJob
-import \`in\`.digitallabourchowk.app.core.data.DemoJobStore
-import \`in\`.digitallabourchowk.app.core.data.ServiceCategoryCatalog
-import \`in\`.digitallabourchowk.app.core.model.AppLanguage
+import `in`.digitallabourchowk.app.core.data.DemoJob
+import `in`.digitallabourchowk.app.core.data.DemoJobStore
+import `in`.digitallabourchowk.app.core.data.ServiceCategoryCatalog
+import `in`.digitallabourchowk.app.core.model.AppLanguage
 
 private val MarketOrange = Color(0xFFFF7A35)
 private val MarketGold = Color(0xFFFFC857)
